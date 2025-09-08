@@ -160,19 +160,19 @@ export default function HomePage() {
               </p>
               <ul className="space-y-3">
                 <li className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                  <CheckCircle className="h-5 w-5 text-accent" />
                   <span>Product Design & Strategy Questions</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                  <CheckCircle className="h-5 w-5 text-accent" />
                   <span>Analytical & Metrics Deep Dives</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                  <CheckCircle className="h-5 w-5 text-accent" />
                   <span>Execution & Technical Scenarios</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
+                  <CheckCircle className="h-5 w-5 text-accent" />
                   <span>Behavioral Questions with STAR Method</span>
                 </li>
               </ul>
@@ -261,9 +261,7 @@ export default function HomePage() {
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <Badge className="mb-4 bg-secondary/10 text-secondary-foreground border-secondary/20">
-                Calibrated Feedback
-              </Badge>
+              <Badge className="mb-4 bg-secondary/10 text-primary border-secondary/20">Calibrated Feedback</Badge>
               <h3 className="font-heading font-bold text-2xl md:text-3xl mb-4">
                 Feedback That Actually Helps You Improve
               </h3>
@@ -317,8 +315,8 @@ export default function HomePage() {
                 </div>
                 <div className="pt-4 border-t">
                   <p className="text-sm text-muted-foreground">
-                    <strong>Key Improvement:</strong> Structure your product design approach using the CIRCLES method
-                    for clearer communication.
+                    <strong>Key Improvement:</strong> Structure your product design approach using design thinking and
+                    real-world problem-solving for clearer communication.
                   </p>
                 </div>
               </div>
