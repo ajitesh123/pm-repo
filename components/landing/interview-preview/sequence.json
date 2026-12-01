@@ -1,0 +1,47 @@
+{
+  "duration": 20.6,
+  "phases": [
+    {
+      "id": "prompt",
+      "label": "The question",
+      "who": "interviewer",
+      "caption": "Weekly feed impressions fell 8%. Where would you start?",
+      "start": 0,
+      "speechStart": 1.2,
+      "speechEnd": 5.6,
+      "end": 6.4,
+      "cues": {
+        "underline": 0.25
+      }
+    },
+    {
+      "id": "exhibit",
+      "label": "The data",
+      "who": "interviewer",
+      "caption": "You asked for the Android cut. Daily feed impressions, last week and this week. What do you see?",
+      "start": 6.4,
+      "speechStart": 6.7,
+      "speechEnd": 12.4,
+      "end": 13.2,
+      "cues": {
+        "axis": 6.85,
+        "barOne": 7.75,
+        "barTwo": 8.8,
+        "accent": 9.85
+      }
+    },
+    {
+      "id": "pushback",
+      "label": "Follow-up",
+      "who": "interviewer",
+      "caption": "Release 7.4 shipped Tuesday. Does it explain the whole drop?",
+      "start": 13.2,
+      "speechStart": 14.3,
+      "speechEnd": 19.0,
+      "end": 20.6,
+      "cues": {
+        "arrow": 13.45
+      }
+    }
+  ]
+}

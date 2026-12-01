@@ -1,0 +1,234 @@
+---
+title: "Root Cause Interview Example: Reddit Traffic Dropped 10%. Why?"
+seoTitle: "Root Cause Interview Example: Reddit Traffic Drop"
+description: "A full 30-minute PM root cause interview, worked minute by minute: Reddit traffic fell 10%. Data cuts, a curveball, the reconciliation and a sample report."
+date: 2026-11-29
+author: "Ajitesh Abhishek"
+pillar: analytical
+questionType: "Root cause"
+practiceCase: "6ae785cf15fb46c3b6c09287"
+tags: ["Root Cause", "Metrics", "Worked Answers"]
+keywords: ["root cause interview example", "PM root cause question", "metric dropped interview question", "Reddit traffic drop PM interview", "product analytics interview"]
+faq:
+  - q: "How do you answer a 'metric dropped' PM interview question?"
+    a: "Clarify the metric definition and the timing first, rule out a data or logging change, split internal causes from external ones, then cut the data one dimension at a time, each cut chosen to test a hypothesis. Finish by sizing the cause and showing that it explains the whole drop, then recommend a fix and name the trade-off."
+  - q: "How long is a root cause round in a PM interview?"
+    a: "Candidates commonly report 30 to 45 minutes for an analytical or metrics round, sometimes with a root cause question as one part of it. Confirm the format with your recruiter. This walkthrough is paced for 30 minutes."
+  - q: "Is the data in this Reddit example real?"
+    a: "No. Every number in this post is illustrative practice data written for the exercise. It is not Reddit's data, it does not describe a real event, and this site is not affiliated with Reddit."
+  - q: "What is the most common mistake in root cause interviews?"
+    a: "Stopping at the first plausible cause. A candidate finds one segment that dropped and declares victory without checking how much of the total it explains. Strong candidates size the cause and reconcile it to the full drop before recommending anything."
+---
+
+"Traffic dropped 10%. Why?" is the most common shape of root cause question in PM interviews, and the one candidates most often fumble. Not because it is hard, but because there are a hundred plausible causes and it is tempting to start listing them.
+
+This is a full 30-minute round, run minute by minute, the way I would want a candidate to run it when I was interviewing PMs at Google Cloud. The interviewer holds the data and hands it over one cut at a time. There is a curveball in the middle and a trade-off at the end. Try to say your next move out loud before you read the candidate's.
+
+<Callout type="warning" title="Illustrative case, not real data">
+Every number below is invented practice data. It is not Reddit's data, it does not describe a real event, and this site is not affiliated with Reddit. Reddit is used because it is a product most candidates know.
+</Callout>
+
+For the method behind this answer, see the [PM metrics and root cause guide](/pm-metrics-interview).
+
+## Minutes 0 to 3: the prompt and the clarifying questions
+
+<Transcript title="Minute 0: the prompt">
+  <Interviewer>You're a PM at Reddit. Daily visits are down 10% compared with the normal level. Leadership wants to know why. Where do you start?</Interviewer>
+  <Candidate>Before I dig in, a few questions about the metric itself. What counts as a visit: logged-in and logged-out, apps and web? What's the comparison window? And did it drop suddenly or slide over weeks?</Candidate>
+  <Interviewer>A visit is a session on any surface, logged-in or logged-out. The 7-day average went from 100 million a day, the average of the previous four weeks, to 90 million. It started fairly suddenly, about ten days ago, on a Tuesday.</Interviewer>
+  <Candidate>Got it: 100 million to 90 million, a 10 million drop, sudden, starting on a Tuesday. One more: has anything changed in how visits are logged or how the dashboard defines them in that time?</Candidate>
+  <Interviewer>The data team checked. No logging or definition changes.</Interviewer>
+</Transcript>
+
+Three things happened in three minutes. The candidate pinned down the definition, turned the percentage into absolute numbers they can reconcile later, and ruled out a data problem with one question. "Sudden, on a Tuesday" is already a clue: weekday step changes smell like a release or a partner change, not slow user decline.
+
+## Minutes 3 to 7: the structure
+
+<Transcript title="Minute 3: structuring the problem">
+  <Candidate>I'll split this into internal and external. Internal: our own releases, experiments, outages, or changes to notifications and emails. External: seasonality and holidays, a competitor, or a platform we depend on changing, such as app stores or search engines, which send Reddit a lot of logged-out traffic. Because it's sudden and mid-week, I lean toward a release or a platform change over seasonality. To tell them apart I want to cut by platform first. A release usually hits one platform. A search change usually hits web harder than apps.</Candidate>
+  <Interviewer>Fine. What do you want to see?</Interviewer>
+  <Candidate>Daily visits lost by platform: iOS app, Android app, mobile web, desktop web.</Candidate>
+</Transcript>
+
+Notice the candidate says what they expect to see before asking for the cut. That is the habit that scores. If the data comes back flat across platforms, they have learned something too.
+
+## Minutes 7 to 11: the first cut, by platform
+
+The interviewer puts the first exhibit on the board.
+
+<BarChart
+  number={1}
+  title="Daily visits lost by platform"
+  subtitle="Illustrative practice data, millions of daily visits lost, 7-day average vs prior 4 weeks"
+  unit="M"
+  decimals={1}
+  bars={[
+    { label: "iOS app", value: 0.3, note: "base 30M" },
+    { label: "Android app", value: 0.2, note: "base 25M" },
+    { label: "Mobile web", value: 8.5, highlight: true, note: "base 30M" },
+    { label: "Desktop web", value: 1.0, note: "base 15M" },
+  ]}
+  takeaway="Mobile web lost 8.5M of the 10M. The apps barely moved."
+/>
+
+<Transcript title="Minute 8: reading the platform cut">
+  <Candidate>Mobile web went from 30 million to 21.5 million, so it lost 8.5 million, about 28%. That's 85% of the total drop. Desktop lost 1 million of 15, about 7%. The apps lost 0.3 and 0.2 million on bases of 30 and 25, roughly 1%, which looks like noise. So this is a web problem, mostly mobile web. That points away from something like a push notification change, which would hit the apps.</Candidate>
+  <Interviewer>What next?</Interviewer>
+  <Candidate>Logged-out web traffic mostly arrives from outside. I want mobile web visits by traffic source: search, direct, social and other referrals, and owned channels like email.</Candidate>
+</Transcript>
+
+## Minutes 11 to 15: the second cut, by traffic source
+
+<DataTable
+  number={2}
+  title="Mobile web daily visits by traffic source"
+  subtitle="Illustrative practice data, millions of daily visits"
+  columns={["Source", "Prior 4 weeks", "Last 7 days", "Change"]}
+  rows={[
+    ["Search engines", "18.0", "10.5", "-7.5"],
+    ["Direct", "5.0", "4.9", "-0.1"],
+    ["Social and other referrals", "4.0", "3.8", "-0.2"],
+    ["Email, push and other", "3.0", "2.3", "-0.7"],
+    ["Total mobile web", "30.0", "21.5", "-8.5"],
+  ]}
+  highlight={[0]}
+  totalRow
+  takeaway="Search referrals explain 7.5M of mobile web's 8.5M drop."
+/>
+
+<Transcript title="Minute 12: reading the source cut">
+  <Candidate>Search referrals to mobile web fell from 18 million to 10.5 million, down 7.5 million, about 42%. Everything else on mobile web moved by 1 million combined. So the bulk of the drop is people arriving from search engines. Desktop's 1 million drop is probably the same story, but I'll check that later. Now the question is whether this is us or the search engine.</Candidate>
+  <Interviewer>How would you tell?</Interviewer>
+  <Candidate>Search traffic is impressions times click-through rate. If we're showing up as often but people click less, something on the results page changed, which is external. If we're showing up less, our ranking or indexing changed, which could be either. I'd want impressions and click-through rate from search console data, split by page type: post pages versus community home pages. And I'd want a list of web releases from the week the drop started.</Candidate>
+</Transcript>
+
+That split, impressions versus click-through rate, is the key move. It turns "is it Google or is it us?" from an opinion into a question the data can answer.
+
+## Minutes 15 to 19: the curveball
+
+<Transcript title="Minute 15: the curveball">
+  <Interviewer>Before I give you that, the VP of Growth has joined. She says it's obviously AI answers in search engines eating clicks. Everyone in the industry is talking about it. She wants you to stop digging and start on a plan for it. What do you say?</Interviewer>
+  <Candidate>That could be part of it, and it's worth taking seriously. But it doesn't fit the shape of what we've seen yet. AI answers taking clicks would show up as stable impressions and a lower click-through rate, and I'd expect it to grow over weeks, not step down on one Tuesday. It would also hit desktop and mobile search about equally, and here mobile is hit far harder. Before we build a plan around it, I'd ask for one more cut to check. If impressions are flat and click-through fell, she's right and I'll switch.</Candidate>
+  <Interviewer>Here it is. On post pages, search impressions fell about 40%, starting two days after the drop began on our dashboard. Click-through rate on the impressions we still get is roughly flat. Community home pages are flat on both. And on that Tuesday, the mobile web team shipped a release that loads the post body and comments only after a "continue in the app" screen.</Interviewer>
+  <Candidate>Then it's internal. We're showing up less, not getting clicked less, and only on the page type the release changed. If the search crawler now sees a thin page behind that screen, post pages would lose ranking. That would also explain desktop: search engines mostly index the mobile version of a page, so a mobile change can drag down desktop results too.</Candidate>
+</Transcript>
+
+The candidate did not dismiss the VP and did not cave to her. They said what her theory would predict, asked for the one cut that would test it, and changed course only when the data said so. That is what the curveball is for.
+
+## Minutes 19 to 24: proving the cause explains the whole drop
+
+A strong candidate does not stop here. They size the cause and check that it, plus anything else they can name, accounts for all 10 million.
+
+<Waterfall
+  number={3}
+  title="Daily visits: from 100M to 90M"
+  subtitle="Illustrative practice data, millions of daily visits"
+  unit="M"
+  decimals={1}
+  steps={[
+    { label: "Prior 4 weeks", value: 100, total: true },
+    { label: "Mobile web, search", value: -7.5 },
+    { label: "Desktop web, search", value: -0.8 },
+    { label: "Mobile web, other sources", value: -1.0 },
+    { label: "Apps (iOS + Android)", value: -0.5 },
+    { label: "Desktop web, other", value: -0.2 },
+    { label: "Last 7 days", value: 90, total: true },
+  ]}
+  takeaway="Search losses on post pages explain 8.3M of the 10M. The remaining 1.7M is close to the normal seasonal dip."
+/>
+
+<Transcript title="Minute 20: reconciling">
+  <Candidate>Let me add it up. The release-driven search losses are 7.5 million on mobile web and 0.8 million on desktop, 8.3 million together. The rest is 1 million from other mobile web sources, 0.5 million from the apps and 0.2 million from other desktop traffic, 1.7 million. Is there a seasonal pattern for this week?</Candidate>
+  <Interviewer>The same week last year, visits dipped about 1.5% from a school holiday.</Interviewer>
+  <Candidate>Then 1.5 million of the 1.7 million is seasonal, and the last 0.2 million is noise I won't chase.</Candidate>
+</Transcript>
+
+<CaseMath
+  prompt="Does the release explain the drop?"
+  steps={[
+    { label: "Total drop", calc: "100M - 90M = 10M" },
+    { label: "Release-driven search loss", calc: "7.5M (mobile web) + 0.8M (desktop) = 8.3M, or 83% of the drop" },
+    { label: "Everything else", calc: "1.0M + 0.5M + 0.2M = 1.7M" },
+    { label: "Expected seasonal dip", calc: "1.5% of 100M = 1.5M" },
+    { label: "Unexplained", calc: "1.7M - 1.5M = 0.2M, within normal noise" },
+  ]}
+  answer="The release explains 8.3M (83%), seasonality about 1.5M, and 0.2M is noise. The 10M drop is fully accounted for."
+/>
+
+## Minutes 24 to 28: recommendation and trade-off
+
+<Transcript title="Minute 24: recommendation">
+  <Candidate>My recommendation: roll back the post page change so the full post and comments load on the page for everyone, then ask search engines to recrawl the affected pages. I'd serve the same page to crawlers and users. Showing crawlers something different from what people see is against search engine guidelines and would make things worse. I'd expect recovery to start as pages are recrawled, but I can't promise how fast, so I'd track post page impressions daily.</Candidate>
+  <Interviewer>The app team pushes back. That screen lifted app installs from mobile web by about 20%. Installs are a company goal this year. Why throw that away?</Interviewer>
+  <Candidate>Fair, and installs matter more than visits one for one, because app users come back more often. But right now we're trading about 8.3 million daily visits for that lift, and most of those visitors are new people arriving from search, which is the top of our funnel for future installs too. So I'd roll back now and win installs back a different way: test a dismissible banner that shows the full post underneath, in an A/B test where post page search impressions and search visits are guardrails. If the banner keeps most of the install lift without hurting search, we ship it. The trade-off I'm accepting is a few weeks of fewer installs to stop losing a tenth of our traffic.</Candidate>
+</Transcript>
+
+## Minutes 28 to 30: the close
+
+<Transcript title="Minute 28: summary">
+  <Candidate>To summarise: daily visits fell 10%, from 100 million to 90 million. 83% of that is lost search traffic to post pages after a mobile web release put content behind a "continue in the app" screen. Impressions fell, click-through didn't, so it's ranking, not AI answers taking clicks. Seasonality explains most of the rest. Roll back now, recrawl, and test a lighter install prompt with search as a guardrail. Next, I'd add search impressions by page type to the release checklist so this gets caught in a day, not ten.</Candidate>
+</Transcript>
+
+The last sentence is a small thing that interviewers notice. The candidate fixed the incident and the process that let it happen.
+
+## What a strong answer and a weak answer look like
+
+<Compare
+  columns={[
+    { title: "Strong answer", tag: "Hire signal", points: ["Clarifies the metric definition, window and timing first", "Rules out a logging change in one question", "Says what each cut should show before asking for it", "Tests the VP's theory instead of dismissing or accepting it", "Reconciles the cause to the full 10M drop", "Recommends a fix, names the trade-off, and fixes the process"] },
+    { title: "Weak answer", tag: "No hire signal", points: ["Lists twenty possible causes in the first five minutes", "Asks for every cut at once, or in a fixed order", "Accepts 'it's AI answers' because a senior person said it", "Stops at 'mobile web is down' without sizing it", "Never checks what share of the drop is explained", "Recommends 'investigate further' instead of a decision"] },
+  ]}
+/>
+
+The weak answer is not lazy. It often has more ideas than the strong one. What it lacks is the narrowing: each step should rule something out, and the end should be a decision with a cost attached.
+
+## A sample report for this round
+
+This is what a scored report for the strong answer above could look like. The scores, weights and band are illustrative, written for this post, not the output of a real session.
+
+<DataTable
+  number={4}
+  title="Sample report: root cause round"
+  subtitle="Illustrative scores (1 to 10) and weights for the strong answer above"
+  columns={["Skill", "Weight", "Score"]}
+  rows={[
+    ["Problem framing and clarifying", "20%", "8"],
+    ["Hypothesis-driven data cuts", "20%", "8"],
+    ["Reading the data", "20%", "9"],
+    ["Handling the curveball", "15%", "7"],
+    ["Recommendation and trade-off", "15%", "7"],
+    ["Communication", "10%", "8"],
+    ["Weighted score", "100%", "7.9"],
+  ]}
+  totalRow
+  takeaway="Band: Hire. Strong analysis; the curveball and trade-off answers were good but slower than the rest."
+/>
+
+How the weighted score works: framing 8 at 20%, cuts 8 at 20%, reading the data 9 at 20%, curveball 7 at 15%, recommendation 7 at 15% and communication 8 at 10% give 1.6 + 1.6 + 1.8 + 1.05 + 1.05 + 0.8 = 7.9 out of 10. In this illustration that lands in the Hire band, below Strong hire, because the candidate took a couple of minutes to engage with the VP's theory and the install trade-off before committing.
+
+A useful report also quotes the line that decided the band. Here it would be the curveball answer: "If impressions are flat and click-through fell, she's right and I'll switch." That one sentence shows the candidate holding a hypothesis loosely and testing it, which is most of what this round checks.
+
+## Practise this round out loud
+
+Reading this walkthrough, the right cut always looks obvious. In a live round, with someone holding the data and a VP interrupting, it is not. The only way I know to get better is to run the round, out loud, with someone who answers only what you ask.
+
+I co-founded Tough Tongue AI, so weigh this accordingly. In our root cause round, the AI interviewer, Ben, holds the data sheet and reveals one cut at a time on a live board. He asks one follow-up per turn and gives no hints, drops a curveball midway, and asks for a trade-off call at the end. The report scores five or six skills from 1 to 10 with fixed weights, gives a band from No hire to Strong hire, and quotes the transcript line that decided it. The first 25 minutes are free, and Starter is $20 a month for 150 minutes.
+
+<PracticeCTA
+  title="Run a root cause round with live data"
+  body="A metric dropped. Ask for cuts one at a time, handle a curveball, reconcile the drop and make the call. 25 free minutes."
+  button="Start the root cause mock"
+/>
+
+For the rest of the analytical loop, read the [metrics and root cause guide](/pm-metrics-interview), and for the full prep plan, [how to prepare for PM interviews](/blog/how-to-prepare-for-pm-interviews).
+
+<KeyTakeaways
+  items={[
+    "Clarify the metric, the window and the timing, and rule out a logging change before you cut anything.",
+    "Say what you expect each cut to show before you ask for it.",
+    "Impressions versus click-through rate separates 'search changed' from 'we changed.'",
+    "Test a senior person's theory with one cut. Do not dismiss it, and do not cave to it.",
+    "Reconcile the cause to the whole drop: here 8.3M of 10M, plus 1.5M seasonal and 0.2M noise.",
+    "Recommend a fix, name the trade-off, and fix the process that let it happen.",
+  ]}
+/>
