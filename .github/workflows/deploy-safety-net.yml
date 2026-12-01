@@ -1,0 +1,59 @@
+# Makes sure every push to main reaches production on Vercel.
+#
+# Vercel's Git integration normally deploys main by itself, but on 1 Dec 2026 it
+# skipped a merge (no production deploy, no commit status). This job waits a few
+# minutes, and if Vercel hasn't started a production deployment for the commit,
+# it calls the project's deploy hook (secret VERCEL_DEPLOY_HOOK, branch main).
+# If Vercel did deploy, the job does nothing, so there are no double builds.
+name: Deploy safety net
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Call the deploy hook even if a production deployment exists"
+        type: boolean
+        default: false
+
+permissions:
+  deployments: read
+
+concurrency:
+  group: deploy-safety-net
+  cancel-in-progress: true
+
+jobs:
+  ensure-production-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Give Vercel's Git integration time to start
+        if: ${{ github.event_name == 'push' }}
+        run: sleep 180
+
+      - name: Look for a production deployment of this commit
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api "repos/${{ github.repository }}/deployments?sha=${{ github.sha }}&environment=Production" --jq 'length')
+          echo "Production deployments for ${{ github.sha }}: $count"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger the Vercel deploy hook
+        if: ${{ steps.check.outputs.count == '0' || inputs.force }}
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::VERCEL_DEPLOY_HOOK secret is not set"
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK" > /dev/null
+          echo "::notice::Vercel had not deployed ${{ github.sha }}; triggered a production deploy via the hook."
+
+      - name: Nothing to do
+        if: ${{ steps.check.outputs.count != '0' && !inputs.force }}
+        run: echo "Vercel already deployed this commit to production."
