@@ -1,0 +1,288 @@
+---
+title: "Favorite Product Interview Question: A Full Worked Answer"
+seoTitle: "Favorite Product Interview Question: Worked Answer"
+description: "How to answer 'What's your favorite product?' in a PM interview: a 30-minute worked answer with follow-ups, a curveball, a trade-off call and a sample report."
+date: 2026-12-02
+author: "Ajitesh Abhishek"
+pillar: product-sense
+questionType: "Favorite product"
+company: [google]
+practiceCase: "6ae784d015fb46c3b6c0926a"
+tags: ["Product sense", "Favorite Product", "Worked Answers", "Google"]
+keywords: ["favorite product interview question", "what is your favorite product PM interview", "favorite product and how would you improve it", "favorite product question example answer", "Google PM favorite product question", "product sense interview example"]
+faq:
+  - q: "How do you answer 'What's your favorite product?' in a PM interview?"
+    a: "Name the product and how you use it in one specific moment. Give two or three reasons that name design choices, not adjectives, add an opinion someone could argue with, and say who it is not for. Keep that first answer to about two minutes, then expect follow-ups and a request to improve it."
+  - q: "Should I pick a product made by the company I'm interviewing with?"
+    a: "You can, but it is harder. The interviewer probably knows it better than you and will push on what it gets wrong. Pick the product you know best and can criticise. If you pick a competitor's product, be fair about what it does badly as well as what it does well."
+  - q: "How long should a favorite product answer be?"
+    a: "The first answer should land in about two minutes. With the improvement, the follow-ups and a trade-off, the question can fill most of a 30-minute part of a product round. Candidates commonly report it as an opener in Google-style loops, but formats change, so confirm with your recruiter."
+  - q: "How do I answer 'how would you improve your favorite product'?"
+    a: "Start from a real moment the product let you down, not a feature you would like. Ask what the team is trying to move, pick one user, compare two or three options and say why one wins, explain why the company is the one to build it now, then give a first version, a success metric with a guardrail, and what you would cut."
+  - q: "Is the Strava data in this example real?"
+    a: "No. The answer and every number in this post are illustrative practice material. The candidate describes Strava from their own use. It is not Strava's data or plans, and this site is not affiliated with Strava or Google."
+---
+
+"What's your favorite product, and why?" sounds like small talk. In a PM loop it usually opens a long product conversation, and most guides prepare you only for the first two minutes. When I interviewed PM candidates at Google Cloud, the people who stumbled here had a good product and a polished pitch. They lost on the follow-ups: who it isn't for, why that fix, how they'd know it worked, and what to do when two numbers disagreed.
+
+This is a full worked answer, run minute by minute the way our favorite product round runs: the pick, the improvement, a curveball and a trade-off turn. Try saying your own next move out loud before reading the candidate's.
+
+<Callout type="insight" title="The short answer">
+Pick a product you use every week **and can criticise**. Give two or three reasons that name **design choices, not adjectives**, an opinion someone could argue with, and who it is **not** for. When asked to improve it, start from a **real moment it let you down**, pick one fix and say why it beats the others, tie it to a **metric with a guardrail**, and change the plan in the open when the interviewer changes the facts.
+</Callout>
+
+<Callout type="warning" title="Illustrative answer, not real data">
+The candidate's answer, the exercise brief and every number below were written for practice. The candidate describes Strava from their own use. This is not Strava's data and does not describe its plans, and this site is not affiliated with Strava or Google.
+</Callout>
+
+## What the favorite product question tests
+
+It checks three things:
+
+- **Taste you can explain.** Which choices make your product good, and can you argue for them?
+- **User insight.** Can you describe yourself as a user in a specific moment, then someone who uses it for a different reason?
+- **Judgment when the facts change.** The improvement half is a small product sense round, with changed constraints and numbers that disagree.
+
+Candidates commonly report it as the opener of a product round in Google-style loops. Our version is styled after those reports:
+
+<Framework
+  title="How the favorite product round runs"
+  caption="About 30 minutes. The pick is the warm-up; most of the judgment shows up after minute 20."
+  tree={{
+    label: "What's your favorite product, and why?",
+    children: [
+      { label: "A. The pick", note: "about 7 min: how you use it, why it wins, who it's not for" },
+      { label: "B. The improvement", note: "about 13 min: user, pain, options, why now, metric, cut" },
+      { label: "Curveball", note: "two of five engineers gone, six weeks" },
+      { label: "C. Trade-off turn", note: "about 5 min: your metric up, a guardrail down" },
+    ],
+  }}
+/>
+
+## How long should a favorite product answer take?
+
+Your first answer should land in about two minutes. The whole question runs closer to 30. The common mistake is spending a quarter of an hour describing the product.
+
+<StackedTimeline
+  number={1}
+  title="Where 30 minutes go: a strong and a weak candidate"
+  subtitle="Illustrative minutes spent on each part of the round"
+  unit=" min"
+  series={[
+    { key: "pick", label: "The pick", color: "var(--color-butter)" },
+    { key: "improve", label: "Improvement", color: "var(--color-accent)" },
+    { key: "curve", label: "Curveball", color: "var(--color-sage)" },
+    { key: "trade", label: "Trade-off turn", color: "var(--color-ink-soft)" },
+    { key: "close", label: "Questions", color: "var(--color-line)" },
+  ]}
+  periods={[
+    { label: "Strong", values: { pick: 6, improve: 12, curve: 4, trade: 6, close: 2 } },
+    { label: "Weak", values: { pick: 14, improve: 13, curve: 2, trade: 0, close: 1 } },
+  ]}
+  takeaway="The weak candidate never reaches the trade-off turn, where much of the judgment is scored."
+/>
+
+Here the strong candidate spends 6 minutes on the pick, 12 on the improvement, 4 on the curveball, 6 on the trade-off turn and 2 on questions. The weak candidate spends 14 on the pick, 13 on the improvement, 2 on the curveball and 1 on questions, leaving 0 for the trade-off turn.
+
+## Minutes 0 to 7: the pick and the point of view
+
+<Transcript title="Minute 0: the pick">
+  <Interviewer>What's your favorite product, and why?</Interviewer>
+  <Candidate>Strava. I run three mornings a week and open it within a minute of finishing. Three reasons it wins for me. First, logging costs me nothing: my watch uploads the run, so the app never asks me to do work. Second, kudos. It's a one-tap way to say "I saw that," so friends who would never write a comment still show up. Third, segments turn any street into a race against my past self and strangers, so even a boring route has a goal. And an opinion a lot of people would argue with: Strava is a social network that happens to track exercise, not a fitness tracker with a feed. The feed is the product.</Candidate>
+  <Interviewer>Tell me how you use it in a normal week. What are you doing when you reach for it?</Interviewer>
+  <Candidate>Standing in my kitchen after a run, checking whether I beat my time on the hill near my house. Then on Sunday evening I scroll the feed and give kudos to maybe ten friends. That second use is what keeps me opening it on days I don't run.</Candidate>
+  <Interviewer>If it vanished tomorrow, what would you switch to, and what would you miss?</Interviewer>
+  <Candidate>My watch's own app would record the runs fine. What I'd miss is the people. My friends wouldn't see my runs and I wouldn't see theirs. That's why I say the feed is the product.</Candidate>
+</Transcript>
+
+None of the reasons is "clean design" or "great community." Each names a choice the product made (automatic upload, one-tap kudos, segments) and what it does for a specific person. The opinion is arguable on purpose: a running coach would say the tracking is the point. And the "if it vanished" answer found what a competitor can't copy: the friends.
+
+<Transcript title="Minute 4: a second user, and a failure">
+  <Interviewer>Who loves it for a different reason than you? Who is it not for?</Interviewer>
+  <Candidate>My dad. He doesn't run. He walks every morning and opens Strava about once a week, on Sundays, mostly to see my runs and give me kudos. For him it's a family channel, not a training log. Who it's not for: beginners who find public comparison discouraging, and anyone who wants a coach. It tells you what you did, not what to do next.</Candidate>
+  <Interviewer>When did it last let you down, and what did you do instead?</Interviewer>
+  <Candidate>Last year I hurt my calf and couldn't run for six weeks. My feed became a list of everyone else's long runs and my own profile was a flat line. I stopped opening it for two months. When I came back, my first run sat next to my best times and it felt like a report card I'd failed. I nearly didn't log the second one.</Candidate>
+</Transcript>
+
+The candidate builds the whole improvement on that last answer. Most people can't say when their favorite product let them down, which tells the interviewer they have never looked at it critically. The dad, a light user with a different job for the product, matters again at minute 24.
+
+## Minutes 7 to 13: the improvement, from a real pain
+
+<Transcript title="Minute 7: from user to pain">
+  <Interviewer>Now say you've joined the team that owns it. How would you improve it?</Interviewer>
+  <Candidate>First, what is the team trying to move?</Candidate>
+  <Interviewer>These are made up for the exercise. The team wants more people using it every week. No revenue target this quarter. You have five engineers, one designer, one researcher and one data analyst, and one quarter to ship something the first users can touch.</Interviewer>
+  <Candidate>Then I'd build for people drifting out of the weekly habit, because they're the margin of that number. Specifically, runners and riders coming back after a break: an injury, a new baby, a busy month. They already have the app, the friends and the history, so they're the cheapest weekly users to win back. I'm choosing not to build for brand-new athletes this quarter. They need onboarding and first goals, which is a bigger job.</Candidate>
+  <Interviewer>Is that the problem, or what it looks like? What's underneath it?</Interviewer>
+  <Candidate>The symptom is that they stop opening the app. Underneath, the reward flips. The whole loop is comparison, with your past self and with friends. When you're fit, comparison feels like progress. When you're coming back slower, the same comparison feels like a penalty, so the app becomes something you avoid.</Candidate>
+</Transcript>
+
+<Transcript title="Minute 10: options, then a pick">
+  <Candidate>I see three directions. One, a comeback mode: for your first two weeks back after three or more weeks off, you get a gentle goal, three days moving this week at any pace, pace comparisons are hidden on your own activities, and friends see that you're back. Two, let people log rest, physio and walks during a break, so the habit and the feed keep going. Three, nudge a friend when someone goes quiet, so they invite them for an easy run. I'd pick comeback mode. Logging rest days mostly helps people who were going to stay anyway, and nudges depend on a friend acting, which I can't control. Comeback mode fixes the exact moment I nearly quit: the first run back.</Candidate>
+</Transcript>
+
+<Matrix
+  number={2}
+  title="Three ways to win back lapsed athletes"
+  subtitle="Illustrative scores out of 100, as the candidate might reason about them"
+  xLabel="How easy the first version is"
+  yLabel="Effect on weekly users (the goal)"
+  quadrants={["Big bet", "Do first", "Skip for now", "Cheap but small"]}
+  items={[
+    { label: "Comeback mode", x: 56, y: 74, highlight: true },
+    { label: "Friend nudge when someone goes quiet", x: 74, y: 46 },
+    { label: "Log rest and physio days", x: 38, y: 34 },
+  ]}
+  takeaway="Comeback mode moves the goal most and is buildable in a quarter."
+/>
+
+The candidate's scores, out of 100: comeback mode is 56 on ease and 74 on effect, friend nudges 74 and 46, logging rest days 38 and 34. In the room you need only the sentence that ranks them and says why.
+
+## Minutes 13 to 20: why Strava, why now, and how you'd know
+
+<Transcript title="Minute 13: why them, why now">
+  <Interviewer>Why would Strava build this, and why now?</Interviewer>
+  <Candidate>Because it already has the three things this needs. Every athlete's history, so it knows who has lapsed and what their normal looks like. The friend graph, so "welcome back" can come from people, not a notification. And the habit of opening the app after a workout, so it already owns the first-run-back moment. A watch maker could build a comeback plan, but it can't make your friends notice. Why now: the goal this quarter is weekly users, and returners are the weekly users you can win back fastest, because there is nothing to acquire.</Candidate>
+  <Interviewer>How would you know it worked? What would you watch so that number can't mislead you?</Interviewer>
+  <Candidate>Success is activities logged per week, read for returners first, because people who log come back to see the kudos. The guardrail is kudos given per week, especially from light users like my dad. Kudos is the glue I said the product runs on. If this makes the feed worse for people who come once a week to cheer, I've broken the thing I love about it.</Candidate>
+  <Interviewer>What's the worst way this goes wrong, and who gets hurt?</Interviewer>
+  <Candidate>Hiding comparisons could feel patronising. A competitive runner coming back wants the truth. So it's one tap to turn off, and I'd watch how many people do that in the first week.</Candidate>
+</Transcript>
+
+The "why now" answer names assets, not a trend: history, friends, habit. But remember the success metric. Activities per week measures how much people do, not how many show up. The trade-off turn is built to find that gap.
+
+## Minute 21: the curveball
+
+<Transcript title="Minute 21: the curveball">
+  <Interviewer>New information: two of your five engineers are pulled onto something else, and the window is now six weeks. What do you ship, and what do you cut?</Interviewer>
+  <Candidate>Then two of the three parts go. Hiding comparisons touches segments, leaderboards and personal records, which is most of the engineering, so it's cut. The "back after a break" signal to friends needs a privacy review I can't fit in six weeks, so it's cut too. I ship the gentle goal card: three days moving this week, any pace. One more change: returners alone are too small a group to read in six weeks, so I'd show the card to everyone and read returners as a segment. The cost is that light users who never asked for a goal now get a card above their feed. That's why kudos from light users is my guardrail.</Candidate>
+</Transcript>
+
+A good re-plan: one new first version, two cuts named with their cost, the goal unchanged, and no reflex "we'll work harder." The candidate also took a known side effect and said which number watches it.
+
+## Minutes 24 to 29: the trade-off turn
+
+<Transcript title="Minute 24: the trade-off">
+  <Interviewer>Say you shipped that first version. Six weeks later, activities logged per week is up about a tenth. But kudos given per week is down about three percent. Do you ship it to everyone, hold it, or change it?</Interviewer>
+  <Candidate>Before I decide, where does the rise come from?</Candidate>
+  <Interviewer>Most of the rise comes from people who already used the product most days.</Interviewer>
+  <Candidate>And the fall?</Candidate>
+  <Interviewer>Most of the fall comes from light users, who come once a week or less. In a short survey, more of them say it now takes longer to do what they came for.</Interviewer>
+  <Candidate>Are both moves real?</Candidate>
+  <Interviewer>Both are well outside normal week-to-week noise, and a five percent holdout without the change shows neither. People trying the product for the first time are flat.</Interviewer>
+</Transcript>
+
+In the round, these come as sentences, one at a time, and only when you ask. Here are illustrative numbers with the same shape.
+
+<Waterfall
+  number={3}
+  title="Activities logged per week: holdout vs the new card"
+  subtitle="Illustrative practice data, indexed so the 5% holdout = 100"
+  decimals={1}
+  steps={[
+    { label: "Holdout", value: 100, total: true },
+    { label: "Heavy users (most days)", value: 8 },
+    { label: "Regular users (a few days a week)", value: 2.5 },
+    { label: "Light users (weekly or less)", value: -0.5 },
+    { label: "With the card", value: 110, total: true },
+  ]}
+  takeaway="The metric rose by 10, and 8 of the 10.5 points gained came from people already here most days."
+/>
+
+Indexed to a holdout of 100, heavy users add 8 points, regular users add 2.5, light users take away 0.5 and new users add nothing, so the card scores 110: up a tenth. Of the 10.5 points gained, 8 came from people who were already here most days. Then the guardrail, split the same way:
+
+<DataTable
+  number={4}
+  title="Kudos given per week, by user group"
+  subtitle="Illustrative practice data, change vs the 5% holdout"
+  columns={["User group", "Share of kudos", "Change in group", "Effect on total"]}
+  rows={[
+    ["Heavy users (most days)", "40%", "+0.5%", "+0.2 pts"],
+    ["Regular users (a few days a week)", "25%", "-2%", "-0.5 pts"],
+    ["Light users (weekly or less)", "30%", "-9%", "-2.7 pts"],
+    ["New users", "5%", "0%", "0.0 pts"],
+    ["All users", "100%", "-3.0%", "-3.0 pts"],
+  ]}
+  highlight={[2]}
+  totalRow
+  takeaway="Light users give 30% of kudos and cut theirs by 9%: 2.7 of the 3 points lost."
+/>
+
+Light users give 30% of kudos and gave 9% fewer, which takes 2.7 points off the total. Regular users, at 25% of kudos and down 2%, take 0.5. Heavy users, at 40% and up 0.5%, add 0.2. New users, at 5%, are flat. Net: down 3.0%.
+
+<Transcript title="Minute 26: the call">
+  <Candidate>Then my success metric fooled me. Activities per week went up because people already here most days logged more, chasing the goal. That's depth. The goal is more people each week, and light users are the margin of that number, because they're the ones who drop to zero weeks. They're paying for the rise. So I wouldn't ship this to everyone, and I wouldn't roll it all back. I'd change it: show the card to returners after a break, who it was built for, and to anyone who sets a weekly goal themselves. Light users get their feed first, as before. The line that rolls it back: if kudos from light users is still more than one percent below the holdout two weeks after the change, the card goes to opt-in only. And I'd change my success metric to weekly active athletes, with activities per athlete as an input I watch, not the target.</Candidate>
+  <Interviewer>What would you tell your director in one sentence?</Interviewer>
+  <Candidate>The card made our most active people more active and our least active people less active, so I'm narrowing it to the returners it was built for and measuring weekly athletes, not activities.</Candidate>
+</Transcript>
+
+The candidate asked where the rise and the fall came from before deciding, then said out loud that their metric measured depth while the goal, set at minute 7, was breadth. Few candidates correct their own metric in front of the interviewer. That is the line I would quote in the report.
+
+## A strong vs a weak favorite product answer
+
+<Compare
+  columns={[
+    { title: "Strong answer", tag: "Hire signal", points: ["Reasons name design choices: automatic upload, one-tap kudos, segments", "An opinion someone could argue with, and who it is not for", "A second user with a different job for the product", "A real moment it failed, which becomes the improvement", "Options compared, and why the maker should build it now", "Re-plans under the curveball and names the cost", "Splits the rise and the fall before making the call"] },
+    { title: "Weak answer", tag: "No hire signal", points: ["\"It's intuitive and has a great community\"", "Describes what the product does, feature by feature", "Speaks for \"users\" or a demographic", "Five improvements and no pick", "Metrics with no goal behind them: DAU, retention, NPS", "Says yes to the curveball and squeezes the same plan in", "Ships because the metric is up, or rolls back because anything fell"] },
+  ]}
+/>
+
+## A sample report for this answer
+
+The round scores six skills from 1 to 10 with fixed weights. The weights below are the round's real ones; the scores are illustrative.
+
+<DataTable
+  number={5}
+  title="Sample report: favorite product round"
+  subtitle="Illustrative scores (1 to 10) for the answer above; weights from the round's rubric"
+  columns={["Skill", "Weight", "Score"]}
+  rows={[
+    ["The pick and the point of view", "15%", "9"],
+    ["User insight", "20%", "8"],
+    ["The improvement: pain to fix", "20%", "8"],
+    ["Success and the trade-off", "15%", "7"],
+    ["Real-PM judgment", "20%", "9"],
+    ["Communication", "10%", "8"],
+    ["Weighted score", "100%", "8.2"],
+  ]}
+  totalRow
+  takeaway="Band: Strong hire, decided by the candidate correcting their own metric in the trade-off turn."
+/>
+
+How the score adds up: 9 at 15%, 8 at 20%, 8 at 20%, 7 at 15%, 9 at 20% and 8 at 10% give 1.35 + 1.6 + 1.6 + 1.05 + 1.8 + 0.8 = 8.2. The round maps 8 and above to Strong hire, 6.5 to 7.9 to Hire, 5 to 6.4 to Lean hire and below 5 to No hire. Three rules can override the number. Any skill at 3 or below caps the band at Lean hire. An improvement with no user picked, or no pain named, is No hire whatever the score. And Strong hire needs a non-obvious insight quoted from the transcript. Here that is "my success metric fooled me," followed by the depth-versus-breadth point.
+
+Success and the trade-off scored lowest because the first metric measured activity, not people. The report would suggest a better line for the metric answer: "Weekly active athletes is the goal. Activities per athlete is an input I'll watch for returners."
+
+## How to choose your favorite product for a PM interview
+
+Pick one that sets you up for the follow-ups:
+
+- **One you use every week**, so you can describe a specific moment of use.
+- **One that has let you down.** "When did it last fail you?" is coming, and the failure is your best source for the improvement.
+- **One with more than one kind of user.** Strava has racers and cheering parents.
+- **Two or three ready, one a little niche.** A niche pick you know well stands out from the fifth Spotify answer of the week.
+- **Careful with the interviewer's own products.** They know them better than you, so pick one only if you can say what it gets wrong.
+
+For the method behind the improvement half, read the [product sense interview guide](/product-sense-interview); for metrics and guardrails, the [PM metrics and root cause guide](/pm-metrics-interview). If you are earlier in prep, start with [how to prepare for PM interviews](/blog/how-to-prepare-for-pm-interviews).
+
+## Practise the favorite product round out loud
+
+I co-founded [Tough Tongue AI](https://www.toughtongueai.com/pm-interview/), so weigh this accordingly. The round in this post is ours: Ben, the AI voice interviewer, asks one follow-up per turn and gives no hints. He asks why the maker would build your fix now, takes two of your five engineers away and shortens the window to six weeks, then builds the trade-off turn from your own metric and guardrail and hands over the split only when you ask. The report scores the six skills above from 1 to 10, gives a band from No hire to Strong hire, and quotes the line that decided it. The first 25 minutes are free, and Starter is $20 a month for 150 minutes. For other options, see [PM interview prep tools compared](/blog/pm-interview-prep-tools) and [Tough Tongue AI vs Exponent](/compare/tough-tongue-ai-vs-exponent).
+
+<Differentiators />
+
+<PracticeCTA
+  title="Run the favorite product round with Ben"
+  body="Pick your product, improve it under follow-ups, handle the curveball and make the trade-off call. 25 free minutes."
+  button="Start the favorite product mock"
+/>
+
+<KeyTakeaways
+  items={[
+    "Give two or three reasons that name design choices, an opinion someone could argue with, and who it is not for.",
+    "Describe yourself as a user in a specific moment, then a second user with a different job for the product.",
+    "Build the improvement from a real moment it let you down. Ask the goal first, compare options, say why the maker should build it now.",
+    "Under the curveball, name the new first version, what you cut and what the cut costs.",
+    "In the trade-off turn, split the rise and the fall before deciding, and check that your metric measures the goal.",
+  ]}
+/>
