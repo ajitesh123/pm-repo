@@ -17,7 +17,9 @@ npm run check:links
 
 ## Question bank
 
-`/pm-interview-questions` is a server-rendered, paginated bank built from `content/question-bank.json`. Search by question, company, topic or source. `/pm-interview-questions/lewis-lin` is the Lewis Lin collection. Each question has a stable `/pm-interview-questions/q-…` page, canonical URL, sitemap entry, source attribution and a copyable AI practice prompt. Practice-round links remain explicit when they cover the question type rather than the exact question.
+`/pm-interview-questions` is a server-rendered, paginated bank built from `content/question-bank.json`. Search by question, company, topic or source. `/pm-interview-questions/lewis-lin` is the Lewis Lin collection. Each question has a readable `/pm-interview-questions/<question-wording>-q-<stable-id>` URL, canonical metadata, sitemap entry and source attribution. Original ID-only URLs and outdated wording redirect permanently to the current canonical URL. Links in search results, related questions and the JSON API use the same URL helper.
+
+Every detail page links to Tough Tongue AI MCP setup and the `pm-scenario-builder` skill. Its copyable creation brief includes the exact question, type-specific authoring guidance, a worked solution, candidate-led follow-ups, a weighted rubric and MCP creation/verification steps. Defaults are personal, private and recording off. Copying the prompt does not create a scenario; the connected assistant creates it and returns the practice link. Existing practice-round links remain explicit when they cover the question type rather than the exact question.
 
 Each record has `id`, `q`, `type`, optional `company`, `tags`, Tough Tongue AI `run` ID and worked `answer` path. `source: "lewis-lin"` marks imported records. `lewisLin` retains source rows, original type labels, reported companies and interview types; it also attaches to our existing questions when a source submission overlaps. The UI calls these community-reported questions, not questions authored or verified by Lewis Lin or the named companies.
 

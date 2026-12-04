@@ -22,7 +22,7 @@ export function GET() {
       : []),
     "## Question bank",
     "",
-    `- [PM interview questions](${absoluteUrl("/pm-interview-questions")}): ${QUESTIONS.length} questions searchable by company, type, source and topic. Each question has an indexable page and an AI practice prompt.`,
+    `- [PM interview questions](${absoluteUrl("/pm-interview-questions")}): ${QUESTIONS.length} questions searchable by company, type, source and topic. Each question has a readable canonical URL and a prompt for creating a voice interview using Tough Tongue AI MCP and the pm-scenario-builder skill. Original ID-only URLs permanently redirect to their readable URLs.`,
     `- [Lewis Lin’s PM Question Bank](${absoluteUrl(LEWIS_LIN.path)}): ${LEWIS_QUESTIONS.length} questions from Lewis Lin’s community bank. Preserve attribution to the bank and its candidate submissions; these are not official company questions or Lewis Lin model answers.`,
     `- [Question retrieval API](${absoluteUrl("/api/questions")}): JSON with question IDs, text, types, companies, tags, canonical URLs and source-row links. GET parameters: q, type, company, source=lewis-lin, tag, offset (default 0), limit (1–100, default 50). Follow the next URL for pagination.`,
     "",

@@ -33,7 +33,7 @@ export const LEWIS_LIN = {
   url: "https://docs.google.com/spreadsheets/d/1rz10oEeLx-eGnilahKczYPhGfCUzIEKL-xRnjoQ-SX4/edit#gid=1024620532",
 } as const;
 
-export const questionPath = (q: BankQuestion) => `/pm-interview-questions/${q.id}`;
+export { questionPath, questionSlug } from "./question-url";
 export const questionCompanies = (q: BankQuestion) => [...new Set([q.company, ...(q.lewisLin?.companies ?? [])].filter((s): s is string => Boolean(s)))];
 export const questionTags = (q: BankQuestion) => [...new Set([q.type, ...(q.tags ?? []), ...(q.lewisLin?.tags ?? [])])];
 export const sourceUrl = (row: number) => `${LEWIS_LIN.url}&range=C${row}`;
