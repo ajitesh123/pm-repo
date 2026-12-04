@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",
     "import:questions": "node scripts/import-questions.mjs",
-    "test:questions": "node --test tests/import-questions.test.mjs"
+    "test:questions": "node --test tests/import-questions.test.mjs tests/question-urls.test.mjs"
   },
   "engines": {
     "node": ">=20.9"
