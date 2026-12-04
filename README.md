@@ -15,6 +15,18 @@ npm run build      # checks internal links, then builds (also type-checks)
 npm run check:links
 ```
 
+## Question bank
+
+`/pm-interview-questions` is a searchable list built from `content/question-bank.json`. Each row has a question (`q`), a `type` and, optionally, a `company`, a Tough Tongue AI `run` ID and an `answer` path. Add an `answer` and the row links to it.
+
+To load Lewis C. Lin's question bank, export the sheet as CSV and run:
+
+```bash
+npm run import:questions -- path/to/export.csv
+```
+
+Re-running replaces the rows it imported before and keeps ours. Timestamps and comments are not imported.
+
 ## Adding a blog post
 
 Add a file at `content/posts/<slug>.mdx`. The file name becomes the URL (`/blog/<slug>`). Then commit and push.

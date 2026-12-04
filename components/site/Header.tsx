@@ -7,6 +7,7 @@ import { NavLink } from "./NavLink";
 
 const PRIMARY = [
   { href: "/#how-it-works", label: "How it works" },
+  { href: "/pm-interview-questions", label: "Question bank" },
   { href: "/blog", label: "Guides & answers" },
   { href: "/compare", label: "Compare tools" },
   { href: "/partners", label: "Partners" },
@@ -46,6 +47,9 @@ export function Header() {
               ))}
             </ul>
           </div>
+          <NavLink href="/pm-interview-questions" className="hidden rounded-full px-3 py-2 whitespace-nowrap hover:text-ink md:inline">
+            Question bank
+          </NavLink>
           <NavLink href="/blog" className="hidden rounded-full px-3 py-2 hover:text-ink md:inline">
             Blog
           </NavLink>
