@@ -1,0 +1,22 @@
+[
+  {
+    "row": 588,
+    "expectedQuestion": "Leadership - see comments for list of questions",
+    "question": "Why FB What advice I would give to someone new to PM about what is important for a PM Conflict with someone, would they want to work with you again, what would the say about you. Hardest decision you made How do I know as a PM that I have enough data to make decisions Working on something that took longer than expected"
+  },
+  {
+    "row": 611,
+    "expectedQuestion": "First round",
+    "question": "You are a Pm @ Netflix . Design a movie theater experience"
+  },
+  {
+    "row": 904,
+    "expectedQuestion": "Check comments",
+    "question": "1. Shipped despite less resources 2. Areas you need to improve 3. Failed at something 4. Conflict with someone at work 5. Harshest feedback from manager"
+  },
+  {
+    "row": 920,
+    "expectedQuestion": "12/08/21",
+    "question": "1. Design a camera for the elderly. 2. The cost to build your solution is too high. What steps would you do to achieve profitability."
+  }
+]

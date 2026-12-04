@@ -6,6 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 import { CLUB_PARTNERS } from "@/lib/partners";
 import { CHECKED, COMPARISONS } from "@/lib/comparisons";
 import { TOOLS } from "@/lib/tools";
+import { LEWIS_LIN, QUESTIONS, questionPath } from "@/lib/question-bank";
 
 export const revalidate = 3600;
 
@@ -21,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/"), lastModified: latest },
     { url: absoluteUrl("/pm-interview-questions") },
+    { url: absoluteUrl(LEWIS_LIN.path) },
+    ...QUESTIONS.map((q) => ({ url: absoluteUrl(questionPath(q)) })),
     { url: absoluteUrl("/blog"), lastModified: latest },
     { url: absoluteUrl("/compare"), lastModified: new Date(`${CHECKED}T00:00:00Z`) },
     ...TOOLS.map((t) => ({ url: absoluteUrl(`/compare/reviews/${t.slug}`), lastModified: new Date(`${CHECKED}T00:00:00Z`) })),
