@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "import:questions": "node scripts/import-questions.mjs"
   },
   "engines": {
     "node": ">=20.9"

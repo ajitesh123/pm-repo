@@ -45,13 +45,14 @@ export function Footer() {
   const posts = getAllPosts();
 
   const guides: FooterLink[] = [
+    { href: "/pm-interview-questions", label: "PM interview question bank" },
     { href: `/blog/${PILLARS.pm.guidePost}`, label: "How to prepare for PM interviews" },
     ...hubs.map((h) => ({ href: `/${h.slug}`, label: h.title })),
     ...posts
       .filter((p) => p.company?.length === 1 && p.slug !== PILLARS.pm.guidePost)
       .slice(0, 4)
       .map((p) => ({ href: `/blog/${p.slug}`, label: p.title })),
-  ].slice(0, 7);
+  ].slice(0, 8);
 
   const cases: FooterLink[] = posts
     .filter((p) => !guides.some((g) => g.href === `/blog/${p.slug}`))

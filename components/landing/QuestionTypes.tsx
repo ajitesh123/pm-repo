@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { Reveal } from "@/components/site/Reveal";
 import { practiceLink } from "@/lib/site";
 
 /** The eight PM question families, each with a live round on Tough Tongue AI. */
-const TYPES = [
+export const TYPES = [
   {
     name: "Product sense",
     example: "Design a product for group travel.",
@@ -73,6 +74,12 @@ export function QuestionTypes() {
           Running every type once teaches less than running your weakest one twice. Find the signal you lose points on,
           learn that type, then put it in full rounds.
         </p>
+        <Link
+          href="/pm-interview-questions"
+          className="mt-5 inline-block font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4"
+        >
+          Browse the question bank →
+        </Link>
       </Reveal>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {TYPES.map((t, i) => (

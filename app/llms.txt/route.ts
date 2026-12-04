@@ -19,6 +19,10 @@ export function GET() {
     ...(hubs.length
       ? ["## Guides", "", ...hubs.map((h) => `- [${h.title}](${absoluteUrl(`/${h.slug}`)}): ${h.description}`), ""]
       : []),
+    "## Question bank",
+    "",
+    `- [PM interview questions](${absoluteUrl("/pm-interview-questions")}): searchable by question type and company`,
+    "",
     "## Comparisons",
     "",
     ...COMPARISONS.map((c) => `- [${c.title}](${absoluteUrl(`/compare/${c.slug}`)}): ${c.description}`),

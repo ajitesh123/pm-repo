@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: absoluteUrl("/"), lastModified: latest },
+    { url: absoluteUrl("/pm-interview-questions") },
     { url: absoluteUrl("/blog"), lastModified: latest },
     { url: absoluteUrl("/compare"), lastModified: new Date(`${CHECKED}T00:00:00Z`) },
     ...TOOLS.map((t) => ({ url: absoluteUrl(`/compare/reviews/${t.slug}`), lastModified: new Date(`${CHECKED}T00:00:00Z`) })),

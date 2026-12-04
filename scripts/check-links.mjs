@@ -6,7 +6,7 @@ import matter from "gray-matter";
 
 const root = process.cwd();
 const dirs = { posts: "content/posts", hubs: "content/hubs", authors: "content/authors" };
-const STATIC_ROOT_PATHS = new Set(["", "blog", "partners", "compare", "terms", "privacy", "editorial-policy", "feed.xml", "llms.txt", "sitemap.xml", "robots.txt", "opengraph-image"]);
+const STATIC_ROOT_PATHS = new Set(["", "pm-interview-questions", "blog", "partners", "compare", "terms", "privacy", "editorial-policy", "feed.xml", "llms.txt", "sitemap.xml", "robots.txt", "opengraph-image"]);
 
 function list(dir, ext) {
   const full = path.join(root, dir);
