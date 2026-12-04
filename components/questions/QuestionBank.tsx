@@ -138,10 +138,10 @@ export function QuestionBank({ initial, total, types, companies, rounds }: Props
                 <a
                   href={practiceLink("question-bank", undefined, item.run ?? rounds[item.type])}
                   rel="noopener"
-                  aria-label={`Practice: ${item.q}`}
+                  aria-label={item.run ? `Practice: ${item.q}` : `Practice this type: ${item.type}`}
                   className="rounded-full border-2 border-ink px-4 py-2 transition hover:bg-ink hover:text-paper"
                 >
-                  Practice
+                  {item.run ? "Practice" : "Practice this type"}
                 </a>
               </div>
             </li>

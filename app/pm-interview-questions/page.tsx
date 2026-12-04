@@ -9,7 +9,7 @@ import { QUESTIONS, countBy } from "@/lib/question-bank";
 const path = "/pm-interview-questions";
 const title = "PM Interview Questions: Searchable Question Bank";
 const description =
-  "Search product manager interview questions by type and company: product sense, metrics, root cause, strategy, estimation and behavioral. Practice any one with AI.";
+  "Search product manager interview questions by type and company: product sense, metrics, root cause, strategy, estimation and behavioral. Practice out loud with AI.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -33,7 +33,7 @@ export default function QuestionBankPage() {
         ])}
       />
       <PageHeader eyebrow="Question bank" title="PM interview questions">
-        <p>Find a question by type or company, then practice it out loud with an AI interviewer.</p>
+        <p>Find a question by type or company, then practice out loud with an AI interviewer.</p>
       </PageHeader>
       <QuestionBank
         initial={QUESTIONS.slice(0, PAGE_SIZE)}
