@@ -1,0 +1,75 @@
+{
+  "source": "lewis-lin",
+  "sourceUrl": "https://docs.google.com/spreadsheets/d/1rz10oEeLx-eGnilahKczYPhGfCUzIEKL-xRnjoQ-SX4/edit#gid=1024620532",
+  "submittedRows": 3668,
+  "acceptedRows": 3658,
+  "existingQuestions": 500,
+  "importedQuestions": 3534,
+  "attributedQuestions": 3536,
+  "duplicateRowsMerged": 124,
+  "totalQuestions": 4034,
+  "repairedRows": [
+    588,
+    611,
+    825,
+    852,
+    853,
+    904,
+    920,
+    1312,
+    1395
+  ],
+  "rejectedRows": [
+    {
+      "row": 460,
+      "question": "test",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 816,
+      "question": "Behavioral",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 1957,
+      "question": "-",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 1969,
+      "question": "-",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 2086,
+      "question": "Preparing",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 2241,
+      "question": "Chat bot",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 2265,
+      "question": "Meta pay",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 2497,
+      "question": "I'm the founder",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 2842,
+      "question": "Spotify Podcasts",
+      "reason": "Missing or incomplete question"
+    },
+    {
+      "row": 3166,
+      "question": "Netflix Podcast",
+      "reason": "Missing or incomplete question"
+    }
+  ],
+  "importedOn": "2026-12-04"
+}

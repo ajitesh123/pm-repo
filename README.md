@@ -17,15 +17,21 @@ npm run check:links
 
 ## Question bank
 
-`/pm-interview-questions` is a searchable list built from `content/question-bank.json`. Each row has a question (`q`), a `type` and, optionally, a `company`, a Tough Tongue AI `run` ID and an `answer` path. Add an `answer` and the row links to it.
+`/pm-interview-questions` is a server-rendered, paginated bank built from `content/question-bank.json`. Search by question, company, topic or source. `/pm-interview-questions/lewis-lin` is the Lewis Lin collection. Each question has a stable `/pm-interview-questions/q-…` page, canonical URL, sitemap entry, source attribution and a copyable AI practice prompt. Practice-round links remain explicit when they cover the question type rather than the exact question.
 
-To load Lewis C. Lin's question bank, export the sheet as CSV and run:
+Each record has `id`, `q`, `type`, optional `company`, `tags`, Tough Tongue AI `run` ID and worked `answer` path. `source: "lewis-lin"` marks imported records. `lewisLin` retains source rows, original type labels, reported companies and interview types; it also attaches to our existing questions when a source submission overlaps. The UI calls these community-reported questions, not questions authored or verified by Lewis Lin or the named companies.
+
+To refresh the collection, use a complete authorized CSV export or a Google Sheets API JSON snapshot with a `values` array and optional `retrievedOn` (YYYY-MM-DD), then run:
 
 ```bash
 npm run import:questions -- path/to/export.csv
 ```
 
-Re-running replaces the rows it imported before and keeps ours. Timestamps and comments are not imported.
+Re-running replaces imported rows and rebuilds provenance without changing our questions, answer links or practice IDs. Exact normalized duplicates merge; distinct question wording stays separate. Company aliases and question families are normalized. Candidate notes, timestamps and job-title free text are not published. Four reviewed note cells that contain only misplaced question prompts are recovered via `scripts/lewis-lin-corrections.json`; each correction requires a matching source row and original question. Missing or incomplete questions are recorded in `content/lewis-lin-import-report.json`; explicit prompts entered into the wrong column are repaired and listed in that report. Empty inputs fail; a source shrinking by over 10% requires review and the explicit `--allow-smaller` flag.
+
+`/api/questions` offers bounded JSON retrieval with `q`, `type`, `company`, `source=lewis-lin`, `tag`, `offset` and `limit` (1–100, default 50). Follow `next` for the next page. Responses retain source attribution and row URLs. `/llms.txt` documents this endpoint. The site does not invent model answers or claim semantic/vector search.
+
+Validate with `npm run test:questions`, `npm run typecheck` and `npm run build`.
 
 ## Adding a blog post
 

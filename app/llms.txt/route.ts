@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/posts";
 import { absoluteUrl, site } from "@/lib/site";
 import { COMPARISONS } from "@/lib/comparisons";
 import { TOOLS } from "@/lib/tools";
+import { LEWIS_LIN, LEWIS_QUESTIONS, QUESTIONS } from "@/lib/question-bank";
 
 export const revalidate = 3600;
 
@@ -21,7 +22,9 @@ export function GET() {
       : []),
     "## Question bank",
     "",
-    `- [PM interview questions](${absoluteUrl("/pm-interview-questions")}): searchable by question type and company`,
+    `- [PM interview questions](${absoluteUrl("/pm-interview-questions")}): ${QUESTIONS.length} questions searchable by company, type, source and topic. Each question has an indexable page and an AI practice prompt.`,
+    `- [Lewis Lin’s PM Question Bank](${absoluteUrl(LEWIS_LIN.path)}): ${LEWIS_QUESTIONS.length} questions from Lewis Lin’s community bank. Preserve attribution to the bank and its candidate submissions; these are not official company questions or Lewis Lin model answers.`,
+    `- [Question retrieval API](${absoluteUrl("/api/questions")}): JSON with question IDs, text, types, companies, tags, canonical URLs and source-row links. GET parameters: q, type, company, source=lewis-lin, tag, offset (default 0), limit (1–100, default 50). Follow the next URL for pagination.`,
     "",
     "## Comparisons",
     "",
