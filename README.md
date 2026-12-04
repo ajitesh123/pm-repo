@@ -70,6 +70,7 @@ The build checks the frontmatter and fails with a clear message if a field is mi
 | `<Waterfall number={2} title="…" steps={[{ label, value, total? }]} prefix="€" decimals={2} takeaway="…" />` | Waterfall (bridge) chart |
 | `<DataTable number={3} title="…" columns={[...]} rows={[[...]]} highlight={[0]} totalRow takeaway="…" />` | Data table exhibit |
 | `<Matrix number={4} title="…" xLabel="…" yLabel="…" quadrants={[...]} items={[{ label, x, y, highlight? }]} takeaway="…" />` | 2x2 matrix |
+| `<PromptCard title="…" step="Paste into a new chat" prompt="…" />` | Prompt with a copy button; pass a template literal to keep line breaks |
 | `<PracticeCTA to="collection" … />` | Same call to action, but links to the ToughTongue AI PM course |
 
 Every post also ends with a ToughTongue AI banner automatically and has a call to action in the sidebar.
