@@ -290,20 +290,25 @@ export function CalibratedReport() {
 
 /* Section ------------------------------------------------------------------------------ */
 
-const ITEMS = [
+type Key = "build" | "board" | "report" | "conversation";
+
+const ITEMS: { key: Key; tag: string; title: string; body: string; Visual: () => ReactNode }[] = [
   {
+    key: "build",
     tag: "Only here",
     title: "Build your own interview from Claude or ChatGPT",
     body: "Connect Tough Tongue AI to Claude, ChatGPT, Cursor or Codex through MCP, drop in the job description or the question you dread, and it becomes a voice interview with its own follow-ups, curveball and weighted rubric.",
     Visual: BringYourOwnCase,
   },
   {
+    key: "board",
     tag: "Only here",
     title: "A live board that holds the data until you ask",
     body: "In analytical rounds the interviewer keeps the data sheet and hands over one cut at a time, on your screen. The order of your questions is your answer, just like a real metrics or root cause round.",
     Visual: LiveExhibit,
   },
   {
+    key: "report",
     tag: "Graded, not guessed",
     title: "A report with a hire band, and the line that decided it",
     body: "Five or six skills scored 1 to 10 with fixed weights, a band from No hire to Strong hire, and the transcript line that moved it, so you know exactly what to say next time.",
@@ -317,9 +322,11 @@ type Props = {
   title?: string;
   /** Show the capability table under the panels. */
   table?: boolean;
+  /** Panels and table rows to leave out, for posts where one doesn't apply. Pass a matching `title`. */
+  omit?: Key[];
 };
 
-export function Differentiators({ variant = "compact", title, table = variant === "full" }: Props) {
+export function Differentiators({ variant = "compact", title, table = variant === "full", omit = [] }: Props) {
   const full = variant === "full";
   return (
     <section
@@ -340,7 +347,7 @@ export function Differentiators({ variant = "compact", title, table = variant ==
         </p>
       )}
       <div className={`mt-8 grid ${full ? "gap-8 md:grid-cols-2 lg:grid-cols-3" : "gap-10"}`}>
-        {ITEMS.map(({ tag, title: t, body, Visual }) => (
+        {ITEMS.filter((item) => !omit.includes(item.key)).map(({ tag, title: t, body, Visual }) => (
           <div key={t} className={full ? "flex flex-col" : "grid items-center gap-x-6 gap-y-1 sm:grid-cols-[1.15fr_1fr]"}>
             <Visual />
             <div>
@@ -353,35 +360,39 @@ export function Differentiators({ variant = "compact", title, table = variant ==
           </div>
         ))}
       </div>
-      {table && <CapabilityTable />}
+      {table && <CapabilityTable omit={omit} />}
     </section>
   );
 }
 
-const ROWS: { label: string; ours: string; others: string }[] = [
+const ROWS: { key: Key; label: string; ours: string; others: string }[] = [
   {
+    key: "build",
     label: "Build your own interview from Claude, ChatGPT, Cursor or Codex (MCP)",
     ours: "Yes. A job description or any question becomes a voice interview with a rubric",
     others: "Not offered by any tool we reviewed",
   },
   {
+    key: "board",
     label: "Data and visuals during the interview",
     ours: "A live board: data sheets revealed one cut at a time, notes and math as you talk",
     others: "Sample answers, videos or a static whiteboard, where offered",
   },
   {
+    key: "report",
     label: "Feedback",
     ours: "Weighted 1–10 rubric, a hire band and the transcript line that decided it",
     others: "Varies, from peer notes to a generic overall score",
   },
   {
+    key: "conversation",
     label: "The conversation itself",
     ours: "One follow-up per turn, no hints, a curveball and a trade-off call",
     others: "Varies by tool; text chatbots tend to accept your first answer",
   },
 ];
 
-export function CapabilityTable() {
+export function CapabilityTable({ omit = [] }: { omit?: Key[] }) {
   return (
     <div className="mt-10 overflow-x-auto rounded-2xl border-2 border-ink/10 bg-card">
       <table className="w-full min-w-[560px] text-left text-[14px]">
@@ -393,7 +404,7 @@ export function CapabilityTable() {
           </tr>
         </thead>
         <tbody>
-          {ROWS.map((r) => (
+          {ROWS.filter((r) => !omit.includes(r.key)).map((r) => (
             <tr key={r.label} className="border-b border-ink/5 align-top last:border-0">
               <th scope="row" className="p-3 font-semibold">
                 {r.label}

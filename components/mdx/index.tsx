@@ -7,6 +7,7 @@ import { Exhibit } from "./Exhibit";
 import { CaseMath } from "./CaseMath";
 import { Candidate, Compare, Interviewer, KeyTakeaways, Step, Steps, Transcript } from "./Blocks";
 import { PracticeCTA } from "./PracticeCTA";
+import { PromptCard } from "./PromptCard";
 import { Differentiators } from "@/components/differentiators/Differentiators";
 import { BarChart } from "./BarChart";
 import { Waterfall } from "./Waterfall";
@@ -48,6 +49,7 @@ export function getMdxComponents(campaign: string, practiceCase?: string): MDXCo
     Matrix,
     StackedTimeline,
     Differentiators,
+    PromptCard,
     PracticeCTA: (props: Omit<ComponentProps<typeof PracticeCTA>, "campaign" | "practiceCase">) => (
       <PracticeCTA campaign={campaign} practiceCase={practiceCase} {...props} />
     ),
