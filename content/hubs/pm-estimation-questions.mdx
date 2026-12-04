@@ -1,0 +1,267 @@
+---
+title: "PM Estimation Questions: How to Answer Them, With Worked Examples"
+seoTitle: "PM Estimation Questions and Answers (2026 Guide)"
+description: "How to answer PM estimation questions: a six-step method, formulas for 12 common questions, two worked answers checked against real data, and a rubric."
+updated: 2026-12-04
+practiceCase: "6ae70752622e61dd05f19728"
+---
+
+To answer a PM estimation question, define the number and its unit, write a formula whose parts are easier to guess than the whole, and give a reason for each assumption. Do the math out loud with round numbers, check the result a second way, and finish with one number, a range and what it means for the product.
+
+Most candidates can do the multiplication. The marks are in the steps around it. This guide covers the method, formulas for 12 common questions, and two worked answers that I check against figures the companies have published.
+
+## Do PM interviews still include estimation questions?
+
+Yes, but mostly at Google. I counted the candidate-reported questions in our [question bank](/pm-interview-questions), which come from Lewis Lin's community list. Of 3,536 questions, 61 are estimation questions, under 2%. Google and Google Cloud account for 54 of those 61.
+
+<BarChart
+  number={1}
+  title="Share of reported PM questions that are estimation questions"
+  subtitle="3,536 candidate-reported questions in our bank, by company"
+  unit="%"
+  decimals={1}
+  bars={[
+    { label: "Google and Google Cloud", value: 8.9, highlight: true, note: "54 of 604" },
+    { label: "All other companies", value: 0.6, note: "7 of 1,100" },
+    { label: "Meta", value: 0, note: "0 of 1,834" },
+  ]}
+  takeaway="Preparing for Google? Practise estimation every week. Preparing for Meta? Spend that time on product sense and metrics."
+  source="Candidate submissions to Lewis Lin's PM question bank, sorted by question type on this site. Two questions list both Google and Meta."
+/>
+
+That is 8.9% of Google questions, 0.6% at all other companies and none of the 1,834 from Meta. Treat it as a guide, not a forecast. People choose what to submit, and each question gets one type. Another eight Google questions put an estimate inside a strategy, metrics or design question, so the skill turns up even when the round has another name.
+
+## How estimation answers are scored
+
+The four estimation rounds in our PM course use the same weights, and they show where to spend your effort.
+
+<BarChart
+  number={2}
+  title="What each part of an estimation answer is worth"
+  subtitle="Weights in the Tough Tongue AI estimation rubric"
+  unit="%"
+  bars={[
+    { label: "Clarify and scope", value: 15 },
+    { label: "Structure", value: 25, highlight: true },
+    { label: "Assumptions", value: 20 },
+    { label: "Math and units", value: 15 },
+    { label: "Sense-check and so-what", value: 25, highlight: true },
+  ]}
+  takeaway="Structure and the sense-check are half the score. Arithmetic is 15%."
+/>
+
+Clarifying is 15%, structure 25%, assumptions 20%, math and units 15%, and the sense-check and so-what 25%. A candidate who multiplies perfectly and stops at the number has left the last quarter untouched.
+
+## How to answer a PM estimation question in six steps
+
+<Steps>
+  <Step title="Define the number">
+    Say the unit, the place and the time period. "Makes" could mean what users spend or what the company keeps. "How many" could mean how many exist or how many sell each year.
+  </Step>
+  <Step title="Write the formula before any numbers">
+    Break the answer into three to five parts you can guess more easily than the whole. Say it out loud and let the interviewer object.
+  </Step>
+  <Step title="Give each assumption a reason">
+    "One in five, because most people rarely take photos" beats "20%". Split users into two groups when their behaviour is very different.
+  </Step>
+  <Step title="Calculate with round numbers">
+    Keep units on every line. Say "million" and "billion" slowly. Most big misses are a lost 365 or a lost thousand.
+  </Step>
+  <Step title="Check it another way">
+    Use a second route, a per-person figure or a number you already know. If the two disagree, say which you trust and why.
+  </Step>
+  <Step title="End with a range and a so-what">
+    One number, a low and a high, the assumption that moves it most, and the decision it supports.
+  </Step>
+</Steps>
+
+## Estimation questions and the formula to start with
+
+There are four common types. Once you spot the type, the first line of the formula is nearly always the same.
+
+| Type | Question | Formula to start with |
+| --- | --- | --- |
+| Count | [Uber rides in San Francisco on a Friday](/pm-interview-questions/q-4afc55978cbcf136) | People in the city × share who ride that day × rides each |
+| Count | [Photos posted on Instagram each day](/pm-interview-questions/q-fbf76564d6587f7e) | Daily users × share who post × photos per poster |
+| Count | [Airbnb listings in Paris](/pm-interview-questions/q-16412fb0fc10d60e) | Homes × share listed, checked against visitor nights |
+| Market size | [Pet insurance in the US](/pm-interview-questions/q-157e9e38ea47d3e2) | Pets × share insured × yearly premium |
+| Market size | [Smart door locks in the US](/pm-interview-questions/q-9967db8eece351ba) | Homes × share buying this year × price |
+| Market size | [iPhones sold in the US each year](/pm-interview-questions/q-f9aedcb924856913) | iPhone owners ÷ years between upgrades |
+| Revenue | [Google Play Store revenue](/pm-interview-questions/q-396dc69e93bbc283) | Users × share who pay × spend per payer × store fee |
+| Revenue | [Meta's revenue from one US user](/pm-interview-questions/q-72b577a88bb18d45) | Ads seen per day × price per ad × 365 |
+| Revenue | [A movie theater on a Saturday](/pm-interview-questions/q-576a5068723607a6) | Seats × showings × share filled × spend per person |
+| Capacity | [Storage for Google Photos](/pm-interview-questions/q-afb1acc295c67a72) | Uploads × average size × copies kept |
+| Capacity | [Drivers Uber needs in London](/pm-interview-questions/q-2acba0e776976f9a) | Peak-hour rides ÷ rides per driver per hour |
+| Capacity | [Tesla charging stalls in California](/pm-interview-questions/q-27428c94fcc06b4b) | Peak charging sessions ÷ sessions per stall |
+
+Capacity questions have a trap: size for the busiest hour, not the average one.
+
+## Worked example: how much storage does Google Photos need?
+
+Versions of this question appear five times among those 61 reported questions, so it is a good one to learn from. The dialogue and assumptions below are illustrative. This site is not affiliated with Google.
+
+<Framework
+  title="Google Photos: new storage needed per year"
+  caption="Two kinds of user and two kinds of file. Everything else is multiplication."
+  tree={{
+    label: "New storage per year",
+    children: [
+      { label: "Uploads per year", children: [
+        { label: "Frequent users", note: "people × uploads a week" },
+        { label: "Everyone else", note: "people × uploads a week" },
+      ]},
+      { label: "Average file size", children: [
+        { label: "Photos", note: "many, small" },
+        { label: "Videos", note: "few, very large" },
+      ]},
+      { label: "Copies kept", note: "so nothing is lost" },
+    ],
+  }}
+/>
+
+<Transcript title="Minutes 0 to 8: scope, formula, assumptions">
+  <Interviewer>How much storage does Google Photos need?</Interviewer>
+  <Candidate>Do you mean everything stored today, or what it needs to add each year? I'd pick new storage per year, worldwide, because that's what a team would budget for.</Candidate>
+  <Interviewer>Go with that.</Interviewer>
+  <Candidate>Uploads per year, times average file size, times the copies kept for safety. I recall about 1.5 billion monthly users. I'll say one in five is a frequent user, uploading 60 items a week, since parents and travellers take a lot. The rest upload about 10.</Candidate>
+  <Interviewer>And the file size?</Interviewer>
+  <Candidate>A phone photo is about 3 megabytes and a minute of HD video about 60. I'll assume 5% of uploads are videos, about a minute long.</Candidate>
+</Transcript>
+
+Try the arithmetic yourself before you reveal it.
+
+<CaseMath
+  prompt="1.5 billion users. One in five uploads 60 items a week, the rest 10. Photos are 3 MB, videos 60 MB, and 5% of uploads are videos. Two copies are kept."
+  steps={[
+    { label: "Frequent users", calc: "300M × 60 = 18B a week" },
+    { label: "Everyone else", calc: "1.2B × 10 = 12B a week" },
+    { label: "Uploads per year", calc: "30B × 52 ≈ 1.5 trillion" },
+    { label: "Average size, per 100 uploads", calc: "(95 × 3 MB + 5 × 60 MB) ÷ 100 ≈ 6 MB" },
+    { label: "One copy", calc: "1.5 trillion × 6 MB = 9 exabytes" },
+    { label: "Two copies", calc: "9 × 2 = 18 exabytes" },
+  ]}
+  answer="About 18 exabytes of new storage a year"
+/>
+
+<Transcript title="Minutes 8 to 12: the sense-check">
+  <Interviewer>Does 18 exabytes sound right?</Interviewer>
+  <Candidate>Per person, one copy is 9 exabytes over 1.5 billion users, so 6 gigabytes a year. Most free accounts come with 15 gigabytes, which would fill in two and a half years. That's believable on average, though most people would be below it and frequent users far above.</Candidate>
+  <Interviewer>Which assumption worries you most?</Interviewer>
+  <Candidate>The share that is video. It's 5% of uploads but about half of the storage.</Candidate>
+</Transcript>
+
+That last answer is the one to copy. The candidate knows where the estimate is weak, and the chart shows why they are right.
+
+<BarChart
+  number={3}
+  title="Which assumption moves the answer most?"
+  subtitle="Illustrative. Gap between the low and high answer, in exabytes (EB), changing one input at a time"
+  unit=" EB"
+  bars={[
+    { label: "Video share of uploads", value: 13, highlight: true, note: "2.5% to 10%" },
+    { label: "Uploads per week", value: 9, note: "25B to 40B" },
+    { label: "Size of a photo", value: 5, note: "2 MB to 4 MB" },
+  ]}
+  takeaway="If you could look up one number, look up the share of uploads that are videos."
+/>
+
+Changing the video share from 2.5% to 10% moves the answer from 13 to 26 exabytes, a gap of 13. Weekly uploads of 25 to 40 billion move it from 15 to 24, a gap of 9. Photo size moves it from 15 to 20, a gap of 5.
+
+<Transcript title="Minutes 12 to 18: the curveball and the trade-off">
+  <Interviewer>New information. Phones start recording in 4K by default. What happens?</Interviewer>
+  <Candidate>A minute of 4K is roughly 170 megabytes instead of 60. The average upload goes from 6 to about 11, so we need about 33 exabytes. Nearly double, and all of it from video.</Candidate>
+  <Interviewer>There's no budget for that. What do you do?</Interviewer>
+  <Candidate>I'd compress video to HD by default on free accounts and keep original quality on paid plans. Photos stay untouched. We give up some quality that shows on a TV but rarely on a phone. I'd watch uploads per user and backups turned off, and reverse it if people stop trusting us with their videos.</Candidate>
+</Transcript>
+
+**How close was it?** Google said in November 2020 that people uploaded [28 billion photos and videos a week](https://blog.google/products/photos/storage-changes/). The estimate was 30 billion. That is a rough match, since the figure is six years old and more people use Photos now. Google also reported more than 4 trillion photos stored then, and [more than 9 trillion in May 2025](https://blog.google/products/photos/google-photos-10-years-tips-tricks/). That is about 1.1 trillion more a year, so 1.5 trillion looks a little high, partly because people delete things. Google doesn't publish the storage itself, so the 18 exabytes stays an estimate.
+
+## A second example, where the check finds a problem
+
+"How many DoorDash orders are placed in the US each day?" Start with households, because one order often feeds the whole home.
+
+About 130 million US households, 40% ordering delivery in a typical month, is roughly 50 million. At four orders a month each, that is 200 million orders, or about 7 million a day across all apps. Give DoorDash 65% and you get **about 4.5 million a day**.
+
+Now the check. DoorDash reported [776 million orders](https://s22.q4cdn.com/280253921/files/doc_financials/2025/q4/Q4-2025-Earnings-Press-Release.pdf) for July to September 2025, about 8.4 million a day across all countries. Even if a fifth were outside the US, close to 7 million remain. My estimate is about a third too low.
+
+The likely cause is order frequency. Subscribers may order every week, and the reported total includes groceries and retail. I should have split households into regular and occasional customers. You won't have the company's report in the room, but you can still say "this is probably low, because I treated everyone as an occasional customer."
+
+## Numbers worth remembering
+
+You need fewer than most cheat sheets suggest. Round hard and say that you are rounding.
+
+<DataTable
+  number={4}
+  title="A short list of anchors"
+  columns={["Number", "Latest figure", "Use"]}
+  rows={[
+    ["US population", "342 million", "340 million"],
+    ["US households", "129 to 135 million", "130 million"],
+    ["World population", "8.3 billion", "8 billion"],
+    ["Smartphones shipped a year", "1.26 billion", "1.2 billion"],
+    ["Seconds in a day", "86,400", "100,000"],
+  ]}
+  takeaway="Rounding 86,400 up to 100,000 makes a per-second figure about 14% too low. Say so and move on."
+  source="US Census Bureau (2025 estimates and household surveys), UN World Population Prospects 2024, IDC (January 2026)"
+/>
+
+## What separates a strong answer from a weak one
+
+<Compare
+  columns={[
+    { title: "Strong answer", tag: "Hire signal", points: ["Defines the unit, place and year first", "Says the formula before any numbers", "Gives a reason with every assumption", "Checks the result a second way", "Names the assumption that moves it most", "Ends with a range and a decision"] },
+    { title: "Weak answer", tag: "No hire signal", points: ["Starts multiplying at once", "Guesses one big number for the whole", "Says '20%' and can't say why", "Defends a number that is ten times off", "Gives a precise answer like 17,482,300", "Stops at the number"] },
+  ]}
+/>
+
+<Callout type="tip" title="When the interviewer asks 'Why that number?'">
+It isn't always a sign you're wrong. Give your reason, then compare it with something you know. If it no longer holds up, change it and rerun the math. Changing a number for a good reason scores better than defending a bad one.
+</Callout>
+
+## How to practise estimation questions
+
+Do one question a day on paper for a week, with a 10-minute limit, then look up a published figure and find which assumption was off. After that, practise out loud. Defending a number while someone interrupts is a different skill.
+
+I co-founded Tough Tongue AI, so weigh this accordingly. In our estimation rounds, the interviewer, Owen, asks one follow-up per turn and gives no hints. You write your formula on a shared notepad, and he may ask about a line on it. In the PM rooms you make the assumptions. In the strategy rooms he holds a fact sheet and shares one fact at a time, only when you ask. There's a curveball in the middle and a decision to make from your number.
+
+<Differentiators />
+
+<PracticeCTA
+  title="Run the Play Store revenue round"
+  body="Estimate what the Google Play Store makes in a year, defend each assumption, then decide whether to cut the store fee. About 30 minutes; your first 25 are free."
+  button="Start the estimation mock"
+/>
+
+Estimation is one part of the loop. For the rest, read the [metrics and root cause guide](/pm-metrics-interview), the [product sense guide](/product-sense-interview) and [how to prepare for PM interviews](/blog/how-to-prepare-for-pm-interviews). To practise with a chatbot first, use the prompts in [ChatGPT for PM interview prep](/blog/chatgpt-for-pm-interview-prep).
+
+<KeyTakeaways
+  items={[
+    "Define the number, write the formula, then add numbers. In that order.",
+    "Structure and the sense-check are half the score in our rubric. Arithmetic is 15%.",
+    "Estimation questions are mostly reported at Google: 54 of the 61 in our bank.",
+    "Name the one assumption that moves your answer most. For Google Photos it is video.",
+    "Finish with a range and a decision, not only a number.",
+  ]}
+/>
+
+## Frequently asked questions
+
+### What is an estimation question in a PM interview?
+
+It asks you to work out a number you don't know, such as how much storage Google Photos needs, using a formula and sensible assumptions. The interviewer is judging how you reason, not whether you know the answer.
+
+### Does Google still ask estimation questions?
+
+Candidates commonly report them. In our bank, 54 of 604 candidate-reported Google and Google Cloud questions are estimation questions. Formats change, so ask your recruiter what your rounds cover.
+
+### How accurate does my answer need to be?
+
+The right order of magnitude is a sensible target. A clear formula, reasons for your assumptions and an honest range matter more than being close. If a check shows you are ten times off, fix it out loud.
+
+### Can I ask the interviewer for data?
+
+Yes, ask once. Many PM interviewers will tell you to make an assumption, so have one ready with a reason. In case-style or strategy rounds the interviewer may have data, and asking for the right fact is part of the test.
+
+### How long should an estimation answer take?
+
+Plan for 10 to 15 minutes before follow-ups: about two to define the number, three for the formula, five for the math and the rest for the check and the so-what.
