@@ -52,7 +52,7 @@
   {"q":"Design a product for group travel.","type":"Product sense","id":"q-f1f6235f55ad8485","lewisLin":{"rows":[1637,1815,1952,2390,2615,3180,3326],"companies":["Meta"],"questionTypes":["Design","Product Sense","Product Design","Product sense"],"interviewTypes":["First Round"],"tags":["Product sense","Product design"]},"reports":7},
   {"q":"Weekly feed impressions are down 8%. Why?","type":"Root cause","id":"q-f86fc0d2fad20553"},
   {"q":"What test would you run before launching a new payment option?","type":"A/B tests","id":"q-3c618ec967409054"},
-  {"q":"Should Google enter online grocery?","type":"Strategy & pricing","company":"Google","id":"q-320f862334aaa630"},
+  {"q":"Should Google enter online grocery?","type":"Strategy & pricing","company":"Google","run":"6ae784e0e530882fff00f15d","answer":"/blog/should-google-enter-online-grocery","id":"q-320f862334aaa630"},
   {"q":"Design a push notification system for a delivery app.","type":"Technical & AI","id":"q-0460930d0886f981"},
   {"q":"Tell me about a time you disagreed on a product call.","type":"Behavioral","id":"q-7f61acc8c156b90e"},
   {"q":"How would you improve Google Maps?","type":"Product sense","company":"Google","run":"686b5573382d0adca55b7e98","id":"q-4eeabacfa72973cb","lewisLin":{"rows":[1702],"companies":["Meta"],"questionTypes":["product sense"],"interviewTypes":["Other"],"tags":["Product sense","Product improvement"]},"reports":1},
